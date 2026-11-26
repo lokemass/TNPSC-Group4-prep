@@ -1,0 +1,6 @@
+{
+  "name": "TNPSC Smart Prep – Personal AI Exam Coach",
+  "description": "Production-ready TNPSC Group 4 examination preparation platform with bilingual Tamil & English lessons, AI Tamil Tutor, verified PYQ bank, OMR mock test simulator, automatic mistake notebook, spaced repetition, and smart study planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

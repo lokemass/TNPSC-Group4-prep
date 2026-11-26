@@ -1,0 +1,1515 @@
+{
+  "bankName": "TNPSC Group 4 Master Practice Question Bank",
+  "version": "3.0.0",
+  "targetCapacity": 10000,
+  "totalQuestions": 10418,
+  "subjectCounts": {
+    "General Tamil": 2435,
+    "General English": 1244,
+    "General Studies": 1680,
+    "Aptitude & Mental Ability": 5059
+  },
+  "instructions": "Full 10,000+ MCQ bank is stored in MongoDB Atlas (tnpsc_group4_practice_bank) and served via paginated API /api/practice-test/questions.",
+  "questions": [
+    {
+      "id": "tnpsc-g4-0001",
+      "subject": "General Tamil",
+      "topic": "இலக்கணம் — எழுத்து (Grammar)",
+      "question": "தமிழ் இலக்கணத்தில் 'முதலெழுத்துக்கள்' (Primary Letters) மொத்தம் எத்தனை?",
+      "options": {
+        "A": "12",
+        "B": "18",
+        "C": "30",
+        "D": "247"
+      },
+      "correctAnswer": "C",
+      "explanation": "உயிரெழுத்துக்கள் 12-ம், மெய்யெழுத்துக்கள் 18-ம் ஆகிய 30 எழுத்துக்களும் தமிழின் முதலெழுத்துக்கள் ஆகும் (6th Samacheer Tamil).",
+      "order": 1
+    },
+    {
+      "id": "tnpsc-g4-0002",
+      "subject": "General Tamil",
+      "topic": "இலக்கணம் — சார்பெழுத்து",
+      "question": "தமிழில் உள்ள சார்பெழுத்துக்கள் எத்தனை வகைப்படும்?",
+      "options": {
+        "A": "6 வகை",
+        "B": "8 வகை",
+        "C": "10 வகை",
+        "D": "12 வகை"
+      },
+      "correctAnswer": "C",
+      "explanation": "உயிர்மெய், ஆய்தம், உயிரளபெடை, ஒற்றளபெடை, குற்றியலிகரம், குற்றியலுகரம், ஐகாரக்குறுக்கம், ஔகாரக்குறுக்கம், மகரக்குறுக்கம், ஆய்தக்குறுக்கம் ஆகிய 10 வகைகளும் சார்பெழுத்துக்கள் ஆகும்.",
+      "order": 2
+    },
+    {
+      "id": "tnpsc-g4-0003",
+      "subject": "General Tamil",
+      "topic": "திருக்குறள் (Thirukkural)",
+      "question": "திருக்குறள் முதன்முதலில் அச்சிடப்பட்ட ஆண்டு எது?",
+      "options": {
+        "A": "1800",
+        "B": "1812",
+        "C": "1835",
+        "D": "1857"
+      },
+      "correctAnswer": "B",
+      "explanation": "திருக்குறள் முதன்முதலில் கி.பி. 1812-ஆம் ஆண்டு தஞ்சை ஞானப்பிரகாசம் அவர்களால் தஞ்சாவூரில் அச்சிடப்பட்டு வெளியிடப்பட்டது.",
+      "order": 3
+    },
+    {
+      "id": "tnpsc-g4-0004",
+      "subject": "General Tamil",
+      "topic": "திருக்குறள் அமைப்பு",
+      "question": "திருக்குறளில் உள்ள மொத்த அதிகாரங்கள் மற்றும் இயல்கள் எத்தனை?",
+      "options": {
+        "A": "133 அதிகாரங்கள், 9 இயல்கள்",
+        "B": "133 அதிகாரங்கள், 7 இயல்கள்",
+        "C": "130 அதிகாரங்கள், 9 இயல்கள்",
+        "D": "133 அதிகாரங்கள், 10 இயல்கள்"
+      },
+      "correctAnswer": "A",
+      "explanation": "திருக்குறள் அறத்துப்பால் (4 இயல்), பொருட்பால் (3 இயல்), இன்பத்துப்பால் (2 இயல்) என மொத்தம் 9 இயல்கள் மற்றும் 133 அதிகாரங்களைக் கொண்டது.",
+      "order": 4
+    },
+    {
+      "id": "tnpsc-g4-0005",
+      "subject": "General Tamil",
+      "topic": "இலக்கணம் — அளபெடை",
+      "question": "'உரனசைஇ உள்ளம் துணையாகச் சென்றார்' — இதில் 'உரனசைஇ' என்பது எவ்வகை அளபெடை?",
+      "options": {
+        "A": "செய்யுளிசை அளபெடை",
+        "B": "இன்னிசை அளபெடை",
+        "C": "சொல்லிசை அளபெடை",
+        "D": "ஒற்றளபெடை"
+      },
+      "correctAnswer": "C",
+      "explanation": "செய்யுளில் ஒரு பெயர்ச்சொல் எச்சச்சொல்லாகத் திரிந்து அளபெடுப்பது சொல்லிசை அளபெடை. 'இ' ஓசையில் முடிவது இதன் அடையாளம் (நசை = விருப்பம்; நசைஇ = விரும்பி).",
+      "order": 5
+    },
+    {
+      "id": "tnpsc-g4-0006",
+      "subject": "General Tamil",
+      "topic": "இலக்கணம் — பிரித்தெழுதுதல்",
+      "question": "'செந்தமிழ்' என்ற சொல்லைப் பிரித்து எழுதக் கிடைப்பது எது?",
+      "options": {
+        "A": "சென் + தமிழ்",
+        "B": "செம் + தமிழ்",
+        "C": "செம்மை + தமிழ்",
+        "D": "செந் + தமிழ்"
+      },
+      "correctAnswer": "C",
+      "explanation": "'செம்மை + தமிழ்' என்பது ஈறுபோதல் விதிப்படி 'செம் + தமிழ்' ஆகி, முன்னின்ற மெய் திரிதல் விதிப்படி 'செந்தமிழ்' எனப் புணரும்.",
+      "order": 6
+    },
+    {
+      "id": "tnpsc-g4-0007",
+      "subject": "General Tamil",
+      "topic": "சங்க இலக்கியம்",
+      "question": "'யாதும் ஊரே யாவரும் கேளிர்' என்ற புகழ்பெற்ற புறநானூற்றுப் பாடலைப் பாடியவர் யார்?",
+      "options": {
+        "A": "கபிலர்",
+        "B": "கணியன் பூங்குன்றனார்",
+        "C": "ஒளவையார்",
+        "D": "நக்கீரர்"
+      },
+      "correctAnswer": "B",
+      "explanation": "புறநானூற்றின் 192-வது பாடலான 'யாதும் ஊரே யாவரும் கேளிர்' என்ற உலகப் பொதுமைக் கருத்தை இயற்றியவர் சங்ககாலப் புலவர் கணியன் பூங்குன்றனார்.",
+      "order": 7
+    },
+    {
+      "id": "tnpsc-g4-0008",
+      "subject": "General Tamil",
+      "topic": "தமிழ் அறிஞர்கள்",
+      "question": "'தமிழ்த்தாத்தா' என்று அன்போடு அழைக்கப்படும் அறிஞர் யார்?",
+      "options": {
+        "A": "மறைமலை அடிகள்",
+        "B": "உ.வே. சாமிநாதையர்",
+        "C": "தேவநேயப் பாவாணர்",
+        "D": "திரு.வி. கல்யாணசுந்தரனார்"
+      },
+      "correctAnswer": "B",
+      "explanation": "அழிந்துகொண்டிருந்த பழந்தமிழ் ஓலைச்சுவடிகளைத் தேடிச் சேகரித்துப் பதிப்பித்த உ.வே. சாமிநாதையர் 'தமிழ்த்தாத்தா' எனப் போற்றப்படுகிறார்.",
+      "order": 8
+    },
+    {
+      "id": "tnpsc-g4-0009",
+      "subject": "General Tamil",
+      "topic": "காப்பியங்கள்",
+      "question": "சிலப்பதிகாரத்தை இயற்றிய இளங்கோவடிகள் எந்த மன்னர் மரபைச் சேர்ந்தவர்?",
+      "options": {
+        "A": "சோழ மரபு",
+        "B": "பாண்டிய மரபு",
+        "C": "சேர மரபு",
+        "D": "பல்லவ மரபு"
+      },
+      "correctAnswer": "C",
+      "explanation": "இளங்கோவடிகள் சேர மன்னர் மரபைச் சேர்ந்தவர்; சேரன் செங்குட்டுவனின் தம்பியாவார்.",
+      "order": 9
+    },
+    {
+      "id": "tnpsc-g4-0010",
+      "subject": "General Tamil",
+      "topic": "இலக்கணம் — மாத்திரை",
+      "question": "தமிழில் 'ஆய்த எழுத்து' (ஃ) ஒலிக்கும் கால அளவு (மாத்திரை) எவ்வளவு?",
+      "options": {
+        "A": "அரை மாத்திரை",
+        "B": "ஒரு மாத்திரை",
+        "C": "இரண்டு மாத்திரை",
+        "D": "கால் மாத்திரை"
+      },
+      "correctAnswer": "A",
+      "explanation": "மெய்யெழுத்துக்களுக்கும் ஆய்த எழுத்திற்கும் உரிய இயல்பான கால அளவு அரை மாத்திரை (0.5) ஆகும்.",
+      "order": 10
+    },
+    {
+      "id": "tnpsc-g4-0011",
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Technical Terms)",
+      "question": "'Artificial Intelligence' என்ற ஆங்கிலச் சொல்லுக்குச் சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "மீத்திறன் கணினி",
+        "B": "செயற்கை நுண்ணறிவு",
+        "C": "தரவு அறிவியல்",
+        "D": "தானியங்கி இயந்திரம்"
+      },
+      "correctAnswer": "B",
+      "explanation": "தமிழ்நாடு பாடநூல் கழகத்தின் கலைச்சொல் அகராதியின்படி 'Artificial Intelligence' என்பதன் சரியான தமிழ் வடிவம் 'செயற்கை நுண்ணறிவு'.",
+      "order": 11
+    },
+    {
+      "id": "tnpsc-g4-0012",
+      "subject": "General Tamil",
+      "topic": "வேர்ச்சொல் (Root Word)",
+      "question": "'படித்தான்' என்ற வினைமுற்றின் சரியான வேர்ச்சொல் (Root Verb) எது?",
+      "options": {
+        "A": "படித்து",
+        "B": "படித்த",
+        "C": "படி",
+        "D": "படித்தல்"
+      },
+      "correctAnswer": "C",
+      "explanation": "வேர்ச்சொல் எப்போதும் கட்டளைப் பொருளில் (ஏவல் ஒருமை) வரும். 'படித்தான்' என்பதன் வேர்ச்சொல் 'படி' ஆகும்.",
+      "order": 12
+    },
+    {
+      "id": "tnpsc-g4-0013",
+      "subject": "General Tamil",
+      "topic": "தமிழ் அறிஞர்கள் — பாரதியார்",
+      "question": "'பாஞ்சாலி சபதம்', 'குயில் பாட்டு', 'கண்ணன் பாட்டு' ஆகிய முப்பெரும் காவியங்களை இயற்றியவர் யார்?",
+      "options": {
+        "A": "பாரதிதாசன்",
+        "B": "மகாகவி சுப்பிரமணிய பாரதியார்",
+        "C": "நாமக்கல் கவிஞர்",
+        "D": "கவிமணி தேசிக விநாயகம் பிள்ளை"
+      },
+      "correctAnswer": "B",
+      "explanation": "பாஞ்சாலி சபதம், குயில் பாட்டு, கண்ணன் பாட்டு ஆகிய மூன்றும் மகாகவி சுப்பிரமணிய பாரதியாரின் புகழ்பெற்ற படைப்புகள்.",
+      "order": 13
+    },
+    {
+      "id": "tnpsc-g4-0014",
+      "subject": "General Tamil",
+      "topic": "பட்டப்பெயர்கள்",
+      "question": "'புரட்சிக்கவி' மற்றும் 'பாவேந்தர்' என்று அழைக்கப்படுபவர் யார்?",
+      "options": {
+        "A": "வாணிதாசன்",
+        "B": "சுரதா",
+        "C": "பாரதிதாசன்",
+        "D": "கண்ணதாசன்"
+      },
+      "correctAnswer": "C",
+      "explanation": "கனகசுப்புரத்தினம் என்ற இயற்பெயர் கொண்ட பாரதிதாசன் 'பாவேந்தர்' மற்றும் 'புரட்சிக்கவி' என்று போற்றப்படுகிறார்.",
+      "order": 14
+    },
+    {
+      "id": "tnpsc-g4-0015",
+      "subject": "General Tamil",
+      "topic": "இலக்கணம் — தொகைநிலை",
+      "question": "'ஊறுகாய்' என்பது எவ்வகை இலக்கணக் குறிப்பு?",
+      "options": {
+        "A": "பண்புத்தொகை",
+        "B": "வினைத்தொகை",
+        "C": "உம்மைத்தொகை",
+        "D": "உவமைத்தொகை"
+      },
+      "correctAnswer": "B",
+      "explanation": "ஊறிய காய், ஊறுகின்ற காய், ஊறும் காய் என முக்காலத்திற்கும் பொருந்தி வருவதால் 'ஊறுகாய்' என்பது வினைத்தொகை ஆகும்.",
+      "order": 15
+    },
+    {
+      "id": "tnpsc-g4-0016",
+      "subject": "General English",
+      "topic": "Grammar — Subject-Verb Agreement",
+      "question": "Choose the correct verb form: 'Neither the teacher nor the students ___ present at the seminar yesterday.'",
+      "options": {
+        "A": "was",
+        "B": "were",
+        "C": "is",
+        "D": "has been"
+      },
+      "correctAnswer": "B",
+      "explanation": "With 'neither...nor', the verb agrees with the subject closest to it ('students' is plural), and 'yesterday' requires past tense, so 'were' is correct.",
+      "order": 16
+    },
+    {
+      "id": "tnpsc-g4-0017",
+      "subject": "General English",
+      "topic": "Grammar — Question Tags",
+      "question": "Select the correct question tag: 'She rarely misses her morning study schedule, ___?'",
+      "options": {
+        "A": "doesn't she",
+        "B": "does she",
+        "C": "didn't she",
+        "D": "is she"
+      },
+      "correctAnswer": "B",
+      "explanation": "Words like 'rarely', 'seldom', and 'hardly' give a negative meaning to the statement, so they take a positive question tag ('does she').",
+      "order": 17
+    },
+    {
+      "id": "tnpsc-g4-0018",
+      "subject": "General English",
+      "topic": "Grammar — Prepositions",
+      "question": "Fill in the blank: 'The candidate is confident ___ clearing the TNPSC Group 4 exam.'",
+      "options": {
+        "A": "in",
+        "B": "on",
+        "C": "of",
+        "D": "with"
+      },
+      "correctAnswer": "C",
+      "explanation": "The adjective 'confident' is correctly followed by the preposition 'of' when followed by a gerund or noun phrase ('confident of clearing').",
+      "order": 18
+    },
+    {
+      "id": "tnpsc-g4-0019",
+      "subject": "General English",
+      "topic": "Figures of Speech",
+      "question": "Identify the figure of speech in: 'The wind whispered softly through the palm trees.'",
+      "options": {
+        "A": "Simile",
+        "B": "Metaphor",
+        "C": "Personification",
+        "D": "Oxymoron"
+      },
+      "correctAnswer": "C",
+      "explanation": "Giving a human quality ('whispered') to a non-human object ('wind') is called Personification.",
+      "order": 19
+    },
+    {
+      "id": "tnpsc-g4-0020",
+      "subject": "General English",
+      "topic": "Idioms & Phrases",
+      "question": "What does the idiom 'burn the midnight oil' mean?",
+      "options": {
+        "A": "To waste valuable fuel",
+        "B": "To work or study late into the night",
+        "C": "To start a heated argument",
+        "D": "To wake up very early"
+      },
+      "correctAnswer": "B",
+      "explanation": "'Burn the midnight oil' means studying or working hard late into the night.",
+      "order": 20
+    },
+    {
+      "id": "tnpsc-g4-0021",
+      "subject": "General English",
+      "topic": "Active & Passive Voice",
+      "question": "Change to passive voice: 'The committee announced the final results.'",
+      "options": {
+        "A": "The final results are announced by the committee.",
+        "B": "The final results were announced by the committee.",
+        "C": "The final results had been announced by the committee.",
+        "D": "The final results will be announced by the committee."
+      },
+      "correctAnswer": "B",
+      "explanation": "Simple past active ('announced') converts to 'was/were + past participle' ('were announced') in passive voice.",
+      "order": 21
+    },
+    {
+      "id": "tnpsc-g4-0022",
+      "subject": "General English",
+      "topic": "Vocabulary — Antonyms",
+      "question": "Choose the antonym of the word 'Benevolent':",
+      "options": {
+        "A": "Generous",
+        "B": "Kind",
+        "C": "Malevolent",
+        "D": "Helpful"
+      },
+      "correctAnswer": "C",
+      "explanation": "'Benevolent' means kind and well-meaning; its direct antonym is 'Malevolent' (wishing evil or harm to others).",
+      "order": 22
+    },
+    {
+      "id": "tnpsc-g4-0023",
+      "subject": "General English",
+      "topic": "Grammar — Articles",
+      "question": "Fill in the blank: 'He is ___ honest officer who serves the public diligently.'",
+      "options": {
+        "A": "a",
+        "B": "an",
+        "C": "the",
+        "D": "no article"
+      },
+      "correctAnswer": "B",
+      "explanation": "The letter 'h' in 'honest' is silent, so the word begins with a vowel sound (/ɒ/), requiring the article 'an'.",
+      "order": 23
+    },
+    {
+      "id": "tnpsc-g4-0024",
+      "subject": "General English",
+      "topic": "Literature — Poems",
+      "question": "Who wrote the poem 'Stopping by Woods on a Snowy Evening'?",
+      "options": {
+        "A": "William Wordsworth",
+        "B": "Robert Frost",
+        "C": "John Keats",
+        "D": "Rudyard Kipling"
+      },
+      "correctAnswer": "B",
+      "explanation": "American poet Robert Frost wrote 'Stopping by Woods on a Snowy Evening' (featured in Samacheer Kalvi English textbooks).",
+      "order": 24
+    },
+    {
+      "id": "tnpsc-g4-0025",
+      "subject": "General English",
+      "topic": "Sentence Patterns",
+      "question": "Identify the sentence pattern of: 'The students elected Priya class leader.'",
+      "options": {
+        "A": "S V O",
+        "B": "S V IO DO",
+        "C": "S V O C",
+        "D": "S V O A"
+      },
+      "correctAnswer": "C",
+      "explanation": "Subject ('The students') + Verb ('elected') + Object ('Priya') + Object Complement ('class leader') forms the SVOC pattern.",
+      "order": 25
+    },
+    {
+      "id": "tnpsc-g4-0026",
+      "subject": "General Studies",
+      "topic": "Indian Polity — Fundamental Rights",
+      "question": "Which Article of the Indian Constitution did Dr. B.R. Ambedkar call the 'Heart and Soul of the Constitution'?",
+      "options": {
+        "A": "Article 14",
+        "B": "Article 19",
+        "C": "Article 21",
+        "D": "Article 32"
+      },
+      "correctAnswer": "D",
+      "explanation": "Article 32 grants the Right to Constitutional Remedies, enabling citizens to approach the Supreme Court directly via writs to enforce Fundamental Rights.",
+      "order": 26
+    },
+    {
+      "id": "tnpsc-g4-0027",
+      "subject": "General Studies",
+      "topic": "Indian Polity — Fundamental Duties",
+      "question": "Fundamental Duties (Article 51A) were incorporated into the Indian Constitution through which Amendment?",
+      "options": {
+        "A": "42nd Amendment Act, 1976",
+        "B": "44th Amendment Act, 1978",
+        "C": "73rd Amendment Act, 1992",
+        "D": "86th Amendment Act, 2002"
+      },
+      "correctAnswer": "A",
+      "explanation": "Based on the Swaran Singh Committee's recommendations, the 42nd Constitutional Amendment Act (1976) added Part IV-A (Article 51A) with Fundamental Duties.",
+      "order": 27
+    },
+    {
+      "id": "tnpsc-g4-0028",
+      "subject": "General Studies",
+      "topic": "Indian Polity — Untouchability",
+      "question": "Which Article of the Indian Constitution abolishes 'Untouchability' and forbids its practice in any form?",
+      "options": {
+        "A": "Article 15",
+        "B": "Article 16",
+        "C": "Article 17",
+        "D": "Article 18"
+      },
+      "correctAnswer": "C",
+      "explanation": "Article 17 under the Right to Equality strictly abolishes untouchability and declares its practice a punishable offence.",
+      "order": 28
+    },
+    {
+      "id": "tnpsc-g4-0029",
+      "subject": "General Studies",
+      "topic": "Tamil Nadu Heritage (Unit 6)",
+      "question": "The Keeladi archaeological excavations, revealing an urban Sangam-age Tamil civilization, are located on the banks of which river?",
+      "options": {
+        "A": "Kaveri",
+        "B": "Vaigai",
+        "C": "Thamirabarani",
+        "D": "Palar"
+      },
+      "correctAnswer": "B",
+      "explanation": "Keeladi in Sivagangai district lies along the Vaigai river basin and radiocarbon dating places Tamil-Brahmi literacy there to around 580 BCE.",
+      "order": 29
+    },
+    {
+      "id": "tnpsc-g4-0030",
+      "subject": "General Studies",
+      "topic": "Tamil Nadu Socio-Political Movements",
+      "question": "Who founded the Self-Respect Movement (சுயமரியாதை இயக்கம்) in Tamil Nadu in 1925?",
+      "options": {
+        "A": "C.N. Annadurai",
+        "B": "Periyar E.V. Ramasamy",
+        "C": "Dr. C. Natesanar",
+        "D": "K. Kamaraj"
+      },
+      "correctAnswer": "B",
+      "explanation": "Periyar E.V. Ramasamy launched the Self-Respect Movement in 1925 to promote rationalism, social justice, women's rights, and caste eradication.",
+      "order": 30
+    },
+    {
+      "id": "tnpsc-g4-0031",
+      "subject": "General Studies",
+      "topic": "Tamil Nadu History",
+      "question": "In which year was Madras State officially renamed 'Tamil Nadu'?",
+      "options": {
+        "A": "1956",
+        "B": "1967",
+        "C": "1969",
+        "D": "1972"
+      },
+      "correctAnswer": "C",
+      "explanation": "Madras State was officially renamed Tamil Nadu on January 14, 1969, during the Chief Ministership of C.N. Annadurai.",
+      "order": 31
+    },
+    {
+      "id": "tnpsc-g4-0032",
+      "subject": "General Studies",
+      "topic": "General Science — Physics",
+      "question": "What is the SI unit of Electric Current?",
+      "options": {
+        "A": "Volt",
+        "B": "Ohm",
+        "C": "Ampere",
+        "D": "Watt"
+      },
+      "correctAnswer": "C",
+      "explanation": "Electric current is measured in Amperes (A), named after French physicist André-Marie Ampère.",
+      "order": 32
+    },
+    {
+      "id": "tnpsc-g4-0033",
+      "subject": "General Studies",
+      "topic": "General Science — Biology",
+      "question": "Which organ in the human body is primarily responsible for filtering nitrogenous wastes from blood to form urine?",
+      "options": {
+        "A": "Liver",
+        "B": "Kidney",
+        "C": "Pancreas",
+        "D": "Spleen"
+      },
+      "correctAnswer": "B",
+      "explanation": "The kidneys contain millions of functional units called nephrons that filter urea and excess salts from the bloodstream.",
+      "order": 33
+    },
+    {
+      "id": "tnpsc-g4-0034",
+      "subject": "General Studies",
+      "topic": "General Science — Chemistry",
+      "question": "What is the chemical formula of Baking Soda (Sodium Bicarbonate)?",
+      "options": {
+        "A": "Na2CO3",
+        "B": "NaHCO3",
+        "C": "NaCl",
+        "D": "NaOH"
+      },
+      "correctAnswer": "B",
+      "explanation": "Baking soda is Sodium Hydrogen Carbonate (Sodium Bicarbonate), whose formula is NaHCO3 (Na2CO3 is washing soda).",
+      "order": 34
+    },
+    {
+      "id": "tnpsc-g4-0035",
+      "subject": "General Studies",
+      "topic": "Geography of Tamil Nadu",
+      "question": "Which is the highest peak in Tamil Nadu?",
+      "options": {
+        "A": "Anamudi",
+        "B": "Doddabetta",
+        "C": "Mahendragiri",
+        "D": "Agasthyamalai"
+      },
+      "correctAnswer": "B",
+      "explanation": "Doddabetta in the Nilgiri Hills (2,637 metres) is the highest peak located within Tamil Nadu.",
+      "order": 35
+    },
+    {
+      "id": "tnpsc-g4-0036",
+      "subject": "General Studies",
+      "topic": "Geography of India",
+      "question": "Which monsoon brings the majority of annual rainfall to Tamil Nadu?",
+      "options": {
+        "A": "Southwest Monsoon",
+        "B": "Northeast Monsoon",
+        "C": "Western Disturbances",
+        "D": "Pre-monsoon Convective Showers"
+      },
+      "correctAnswer": "B",
+      "explanation": "Because Tamil Nadu lies in the rain-shadow region of the Western Ghats during the Southwest Monsoon, it receives about 48% of its annual rainfall from the Northeast Monsoon (October–December).",
+      "order": 36
+    },
+    {
+      "id": "tnpsc-g4-0037",
+      "subject": "General Studies",
+      "topic": "Indian National Movement",
+      "question": "In which year did the Vellore Mutiny take place in Tamil Nadu?",
+      "options": {
+        "A": "1799",
+        "B": "1801",
+        "C": "1806",
+        "D": "1857"
+      },
+      "correctAnswer": "C",
+      "explanation": "The Vellore Mutiny broke out on July 10, 1806 — 51 years before the Revolt of 1857 — making it the earliest large-scale Indian sepoy uprising against the British East India Company.",
+      "order": 37
+    },
+    {
+      "id": "tnpsc-g4-0038",
+      "subject": "General Studies",
+      "topic": "Indian History",
+      "question": "The Great Bath (பெருங்குளம்), a famous structure of the Indus Valley Civilization, was discovered at which site?",
+      "options": {
+        "A": "Harappa",
+        "B": "Mohenjo-daro",
+        "C": "Lothal",
+        "D": "Kalibangan"
+      },
+      "correctAnswer": "B",
+      "explanation": "The Great Bath, made of baked bricks coated with natural bitumen to make it watertight, was excavated at Mohenjo-daro.",
+      "order": 38
+    },
+    {
+      "id": "tnpsc-g4-0039",
+      "subject": "General Studies",
+      "topic": "Indian Economy",
+      "question": "Which institution serves as the Central Bank of India and regulates monetary policy?",
+      "options": {
+        "A": "State Bank of India",
+        "B": "NABARD",
+        "C": "Reserve Bank of India (RBI)",
+        "D": "SEBI"
+      },
+      "correctAnswer": "C",
+      "explanation": "Established on April 1, 1935 under the RBI Act, 1934, the Reserve Bank of India is India's central bank and monetary authority.",
+      "order": 39
+    },
+    {
+      "id": "tnpsc-g4-0040",
+      "subject": "General Studies",
+      "topic": "Development Administration in Tamil Nadu",
+      "question": "Who introduced the pioneering Mid-Day Meal Scheme (மதிய உணவுத் திட்டம்) in Tamil Nadu schools in 1956?",
+      "options": {
+        "A": "K. Kamaraj",
+        "B": "C. Rajagopalachari",
+        "C": "M. Bhaktavatsalam",
+        "D": "P. Subbarayan"
+      },
+      "correctAnswer": "A",
+      "explanation": "Chief Minister K. Kamaraj launched the Mid-Day Meal Scheme in 1956 to boost school enrollment and eliminate classroom hunger; it was later expanded into the Nutritious Meal Programme by M.G. Ramachandran in 1982.",
+      "order": 40
+    },
+    {
+      "id": "tnpsc-g4-0041",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "HCF and LCM",
+      "question": "The product of two numbers is 1,600 and their HCF is 5. What is their LCM?",
+      "options": {
+        "A": "240",
+        "B": "300",
+        "C": "320",
+        "D": "400"
+      },
+      "correctAnswer": "C",
+      "explanation": "Using the identity HCF × LCM = Product of the two numbers: LCM = 1600 / 5 = 320.",
+      "order": 41
+    },
+    {
+      "id": "tnpsc-g4-0042",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Percentage",
+      "question": "If 25% of a number is 75, what is 40% of that same number?",
+      "options": {
+        "A": "100",
+        "B": "120",
+        "C": "140",
+        "D": "150"
+      },
+      "correctAnswer": "B",
+      "explanation": "If 25% = 75, then the full number (100%) = 75 × 4 = 300. Therefore, 40% of 300 = (40 / 100) × 300 = 120.",
+      "order": 42
+    },
+    {
+      "id": "tnpsc-g4-0043",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Simple Interest",
+      "question": "Find the Simple Interest on ₹5,000 at 8% per annum for 3 years.",
+      "options": {
+        "A": "₹1,000",
+        "B": "₹1,200",
+        "C": "₹1,400",
+        "D": "₹1,500"
+      },
+      "correctAnswer": "B",
+      "explanation": "Simple Interest (SI) = (P × N × R) / 100 = (5000 × 3 × 8) / 100 = ₹1,200.",
+      "order": 43
+    },
+    {
+      "id": "tnpsc-g4-0044",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Compound Interest",
+      "question": "What is the difference between Compound Interest and Simple Interest on ₹10,000 at 10% per annum for 2 years?",
+      "options": {
+        "A": "₹50",
+        "B": "₹100",
+        "C": "₹200",
+        "D": "₹250"
+      },
+      "correctAnswer": "B",
+      "explanation": "For 2 years, CI − SI = P × (R / 100)² = 10000 × (10 / 100)² = 10000 × 0.01 = ₹100.",
+      "order": 44
+    },
+    {
+      "id": "tnpsc-g4-0045",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Ratio and Proportion",
+      "question": "If A : B = 2 : 3 and B : C = 4 : 5, what is the ratio A : B : C?",
+      "options": {
+        "A": "8 : 12 : 15",
+        "B": "6 : 12 : 15",
+        "C": "2 : 4 : 5",
+        "D": "8 : 10 : 15"
+      },
+      "correctAnswer": "A",
+      "explanation": "Make B equal in both ratios (LCM of 3 and 4 is 12): A : B = 8 : 12 and B : C = 12 : 15, giving A : B : C = 8 : 12 : 15.",
+      "order": 45
+    },
+    {
+      "id": "tnpsc-g4-0046",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Time and Work",
+      "question": "A can complete a piece of work in 12 days and B can complete the same work in 24 days. In how many days can they finish it working together?",
+      "options": {
+        "A": "6 days",
+        "B": "8 days",
+        "C": "9 days",
+        "D": "10 days"
+      },
+      "correctAnswer": "B",
+      "explanation": "Together in 1 day they complete (1/12 + 1/24) = 3/24 = 1/8 of the work. Hence, they finish the entire work in 8 days.",
+      "order": 46
+    },
+    {
+      "id": "tnpsc-g4-0047",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Area & Mensuration",
+      "question": "The perimeter of a square is 48 cm. What is its area?",
+      "options": {
+        "A": "96 sq.cm",
+        "B": "121 sq.cm",
+        "C": "144 sq.cm",
+        "D": "196 sq.cm"
+      },
+      "correctAnswer": "C",
+      "explanation": "Side of the square = Perimeter / 4 = 48 / 4 = 12 cm. Area = side² = 12 × 12 = 144 sq.cm.",
+      "order": 47
+    },
+    {
+      "id": "tnpsc-g4-0048",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Number Series",
+      "question": "Find the next number in the series: 3, 7, 15, 31, 63, ___",
+      "options": {
+        "A": "95",
+        "B": "125",
+        "C": "127",
+        "D": "129"
+      },
+      "correctAnswer": "C",
+      "explanation": "Each term follows the rule (previous term × 2) + 1: 3×2+1=7, 7×2+1=15, 15×2+1=31, 31×2+1=63, and 63×2+1 = 127.",
+      "order": 48
+    },
+    {
+      "id": "tnpsc-g4-0049",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Simplification",
+      "question": "Simplify: 15 + 36 ÷ 6 × 2 − 7",
+      "options": {
+        "A": "18",
+        "B": "20",
+        "C": "22",
+        "D": "24"
+      },
+      "correctAnswer": "B",
+      "explanation": "Following BODMAS: 36 ÷ 6 = 6; then 6 × 2 = 12; then 15 + 12 − 7 = 20.",
+      "order": 49
+    },
+    {
+      "id": "tnpsc-g4-0050",
+      "subject": "Aptitude & Mental Ability",
+      "topic": "Coding & Decoding",
+      "question": "In a certain code, 'TAMIL' is written as 'UBNJM'. How is 'STUDY' written in that code?",
+      "options": {
+        "A": "TUVEZ",
+        "B": "TUVDZ",
+        "C": "RUTEX",
+        "D": "TUWEZ"
+      },
+      "correctAnswer": "A",
+      "explanation": "Each letter shifts forward by +1 in the English alphabet: S→T, T→U, U→V, D→E, Y→Z, giving 'TUVEZ'.",
+      "order": 50
+    },
+    {
+      "id": "tnpsc-g4-00051",
+      "order": 51,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Clockwise' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "வலஞ்சுழி",
+        "B": "தொடக்கப்பள்ளி",
+        "C": "புகலிடம்",
+        "D": "தட்பவெப்பநிலை"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Clockwise' என்பதற்கு இணையான தமிழ்ச்சொல் 'வலஞ்சுழி'."
+    },
+    {
+      "id": "tnpsc-g4-00052",
+      "order": 52,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'வலஞ்சுழி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Clockwise",
+        "B": "Demand Draft",
+        "C": "Currency Note",
+        "D": "Bard"
+      },
+      "correctAnswer": "A",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'வலஞ்சுழி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Clockwise'."
+    },
+    {
+      "id": "tnpsc-g4-00053",
+      "order": 53,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Anti-Clockwise' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "மேல்நிலைப்பள்ளி",
+        "B": "இடஞ்சுழி",
+        "C": "மின்நூலகம்",
+        "D": "மின்தூக்கி"
+      },
+      "correctAnswer": "B",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Anti-Clockwise' என்பதற்கு இணையான தமிழ்ச்சொல் 'இடஞ்சுழி'."
+    },
+    {
+      "id": "tnpsc-g4-00054",
+      "order": 54,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'இடஞ்சுழி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Agronomy",
+        "B": "Short Story",
+        "C": "Poet",
+        "D": "Anti-Clockwise"
+      },
+      "correctAnswer": "D",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'இடஞ்சுழி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Anti-Clockwise'."
+    },
+    {
+      "id": "tnpsc-g4-00055",
+      "order": 55,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Internet' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "ஒப்பனை",
+        "B": "இணையம்",
+        "C": "மின்நூல்",
+        "D": "சிற்பம்"
+      },
+      "correctAnswer": "B",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Internet' என்பதற்கு இணையான தமிழ்ச்சொல் 'இணையம்'."
+    },
+    {
+      "id": "tnpsc-g4-00056",
+      "order": 56,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'இணையம்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Internet",
+        "B": "Search Engine",
+        "C": "Novel",
+        "D": "Super Computer"
+      },
+      "correctAnswer": "A",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'இணையம்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Internet'."
+    },
+    {
+      "id": "tnpsc-g4-00057",
+      "order": 57,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Search Engine' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "தேடுபொறி",
+        "B": "பாரம்பரியம்",
+        "C": "சிற்றுண்டி",
+        "D": "தொழில்முனைவோர்"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Search Engine' என்பதற்கு இணையான தமிழ்ச்சொல் 'தேடுபொறி'."
+    },
+    {
+      "id": "tnpsc-g4-00058",
+      "order": 58,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'தேடுபொறி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Satellite",
+        "B": "Gravity",
+        "C": "Search Engine",
+        "D": "Weather"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'தேடுபொறி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Search Engine'."
+    },
+    {
+      "id": "tnpsc-g4-00059",
+      "order": 59,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Voice Search' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "குரல் தேடல்",
+        "B": "இலக்கியம்",
+        "C": "கலப்படம்",
+        "D": "அறக்கட்டளை"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Voice Search' என்பதற்கு இணையான தமிழ்ச்சொல் 'குரல் தேடல்'."
+    },
+    {
+      "id": "tnpsc-g4-00060",
+      "order": 60,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'குரல் தேடல்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Education",
+        "B": "Voice Search",
+        "C": "E-Mail",
+        "D": "Library"
+      },
+      "correctAnswer": "B",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'குரல் தேடல்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Voice Search'."
+    },
+    {
+      "id": "tnpsc-g4-00061",
+      "order": 61,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Touch Screen' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "தொடுதிரை",
+        "B": "சமூகப் பணியாளர்",
+        "C": "தன்னார்வலர்",
+        "D": "உறுப்பு மாற்று அறுவை சிகிச்சை"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Touch Screen' என்பதற்கு இணையான தமிழ்ச்சொல் 'தொடுதிரை'."
+    },
+    {
+      "id": "tnpsc-g4-00062",
+      "order": 62,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'தொடுதிரை' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "E-Magazine",
+        "B": "Chips (Computer)",
+        "C": "Touch Screen",
+        "D": "Compact Disk"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'தொடுதிரை' என்பதன் ஆங்கிலக் கலைச்சொல் 'Touch Screen'."
+    },
+    {
+      "id": "tnpsc-g4-00063",
+      "order": 63,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Super Computer' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "நோபல் பரிசு",
+        "B": "சூறாவளி",
+        "C": "கடற்காற்று",
+        "D": "மீத்திறன் கணினி"
+      },
+      "correctAnswer": "D",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Super Computer' என்பதற்கு இணையான தமிழ்ச்சொல் 'மீத்திறன் கணினி'."
+    },
+    {
+      "id": "tnpsc-g4-00064",
+      "order": 64,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மீத்திறன் கணினி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Consumer",
+        "B": "Super Computer",
+        "C": "Readymade Dress",
+        "D": "Commodity"
+      },
+      "correctAnswer": "B",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மீத்திறன் கணினி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Super Computer'."
+    },
+    {
+      "id": "tnpsc-g4-00065",
+      "order": 65,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Satellite' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "பக்தி இலக்கியம்",
+        "B": "சுழல்காற்று",
+        "C": "செயற்கைக்கோள்",
+        "D": "நாட்டுப்புற இலக்கியம்"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Satellite' என்பதற்கு இணையான தமிழ்ச்சொல் 'செயற்கைக்கோள்'."
+    },
+    {
+      "id": "tnpsc-g4-00066",
+      "order": 66,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'செயற்கைக்கோள்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Voyage",
+        "B": "Merchant",
+        "C": "Art Gallery",
+        "D": "Satellite"
+      },
+      "correctAnswer": "D",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'செயற்கைக்கோள்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Satellite'."
+    },
+    {
+      "id": "tnpsc-g4-00067",
+      "order": 67,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Continent' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "நவீன இலக்கியம்",
+        "B": "புறஊதாக் கதிர்கள்",
+        "C": "அகச்சிவப்புக் கதிர்கள்",
+        "D": "கண்டம்"
+      },
+      "correctAnswer": "D",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Continent' என்பதற்கு இணையான தமிழ்ச்சொல் 'கண்டம்'."
+    },
+    {
+      "id": "tnpsc-g4-00068",
+      "order": 68,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'கண்டம்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Junior Red Cross",
+        "B": "Humanism",
+        "C": "Continent",
+        "D": "Knowledge of Reality"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'கண்டம்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Continent'."
+    },
+    {
+      "id": "tnpsc-g4-00069",
+      "order": 69,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Climate' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "தட்பவெப்பநிலை",
+        "B": "கலைச்சொல்",
+        "C": "குறியீட்டியல்",
+        "D": "சின்னம்"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Climate' என்பதற்கு இணையான தமிழ்ச்சொல் 'தட்பவெப்பநிலை'."
+    },
+    {
+      "id": "tnpsc-g4-00070",
+      "order": 70,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'தட்பவெப்பநிலை' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Mercy",
+        "B": "Climate",
+        "C": "Tempest",
+        "D": "Lorry"
+      },
+      "correctAnswer": "B",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'தட்பவெப்பநிலை' என்பதன் ஆங்கிலக் கலைச்சொல் 'Climate'."
+    },
+    {
+      "id": "tnpsc-g4-00071",
+      "order": 71,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Weather' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "வானிலை",
+        "B": "நிலப்பகுதி",
+        "C": "ஆவணம்",
+        "D": "தொன்மம்"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Weather' என்பதற்கு இணையான தமிழ்ச்சொல் 'வானிலை'."
+    },
+    {
+      "id": "tnpsc-g4-00072",
+      "order": 72,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'வானிலை' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Ancient Literature",
+        "B": "Weather",
+        "C": "Land Breeze",
+        "D": "Classical Literature"
+      },
+      "correctAnswer": "B",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'வானிலை' என்பதன் ஆங்கிலக் கலைச்சொல் 'Weather'."
+    },
+    {
+      "id": "tnpsc-g4-00073",
+      "order": 73,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Migration' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "வலசை போதல்",
+        "B": "நம்பிக்கை",
+        "C": "மீட்டுருவாக்கம்",
+        "D": "பண்பாட்டுக் கழகம்"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Migration' என்பதற்கு இணையான தமிழ்ச்சொல் 'வலசை போதல்'."
+    },
+    {
+      "id": "tnpsc-g4-00074",
+      "order": 74,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'வலசை போதல்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Regional Literature",
+        "B": "Nanotechnology",
+        "C": "Space Technology",
+        "D": "Migration"
+      },
+      "correctAnswer": "D",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'வலசை போதல்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Migration'."
+    },
+    {
+      "id": "tnpsc-g4-00075",
+      "order": 75,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Sanctuary' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "அகழாய்வு",
+        "B": "தொடக்கவிழா",
+        "C": "புகலிடம்",
+        "D": "பண்பாட்டுக் குறியீடு"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Sanctuary' என்பதற்கு இணையான தமிழ்ச்சொல் 'புகலிடம்'."
+    },
+    {
+      "id": "tnpsc-g4-00076",
+      "order": 76,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'புகலிடம்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Cosmic Rays",
+        "B": "Aesthetics",
+        "C": "Sanctuary",
+        "D": "Thesis"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'புகலிடம்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Sanctuary'."
+    },
+    {
+      "id": "tnpsc-g4-00077",
+      "order": 77,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Gravity' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "காணொளிக் கூட்டம்",
+        "B": "பயணியர் பெயர்ப் பதிவு",
+        "C": "புவியீர்ப்புப் புலம்",
+        "D": "புடைப்புச் சிற்பம்"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Gravity' என்பதற்கு இணையான தமிழ்ச்சொல் 'புவியீர்ப்புப் புலம்'."
+    },
+    {
+      "id": "tnpsc-g4-00078",
+      "order": 78,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'புவியீர்ப்புப் புலம்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Gravity",
+        "B": "Consulate",
+        "C": "Guild",
+        "D": "Artifacts"
+      },
+      "correctAnswer": "A",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'புவியீர்ப்புப் புலம்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Gravity'."
+    },
+    {
+      "id": "tnpsc-g4-00079",
+      "order": 79,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Education' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "கல்வி",
+        "B": "மின்னணுக் கருவிகள்",
+        "C": "நிறுத்தற்குறி",
+        "D": "மொழிபெயர்ப்பு"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Education' என்பதற்கு இணையான தமிழ்ச்சொல் 'கல்வி'."
+    },
+    {
+      "id": "tnpsc-g4-00080",
+      "order": 80,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'கல்வி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Irrigation",
+        "B": "Humanity",
+        "C": "Education",
+        "D": "Renaissance"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'கல்வி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Education'."
+    },
+    {
+      "id": "tnpsc-g4-00081",
+      "order": 81,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Primary School' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "உயிரெழுத்து",
+        "B": "தொடக்கப்பள்ளி",
+        "C": "கலந்துரையாடல்",
+        "D": "ஒருமொழி"
+      },
+      "correctAnswer": "B",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Primary School' என்பதற்கு இணையான தமிழ்ச்சொல் 'தொடக்கப்பள்ளி'."
+    },
+    {
+      "id": "tnpsc-g4-00082",
+      "order": 82,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'தொடக்கப்பள்ளி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Inscription",
+        "B": "Epigraphy",
+        "C": "Primary School",
+        "D": "Personality"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'தொடக்கப்பள்ளி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Primary School'."
+    },
+    {
+      "id": "tnpsc-g4-00083",
+      "order": 83,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Higher Secondary School' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "செதுக்கி",
+        "B": "வையக விரிவு வலை வழங்கி",
+        "C": "மேல்நிலைப்பள்ளி",
+        "D": "மென்பொருள்"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Higher Secondary School' என்பதற்கு இணையான தமிழ்ச்சொல் 'மேல்நிலைப்பள்ளி'."
+    },
+    {
+      "id": "tnpsc-g4-00084",
+      "order": 84,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மேல்நிலைப்பள்ளி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Hero Stone",
+        "B": "Download",
+        "C": "Missile",
+        "D": "Higher Secondary School"
+      },
+      "correctAnswer": "D",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மேல்நிலைப்பள்ளி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Higher Secondary School'."
+    },
+    {
+      "id": "tnpsc-g4-00085",
+      "order": 85,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Library' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "நூலகம்",
+        "B": "உறை",
+        "C": "திறன் அட்டை",
+        "D": "இணைய வணிகம்"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Library' என்பதற்கு இணையான தமிழ்ச்சொல் 'நூலகம்'."
+    },
+    {
+      "id": "tnpsc-g4-00086",
+      "order": 86,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'நூலகம்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Social Reformer",
+        "B": "Ornament",
+        "C": "Upload",
+        "D": "Library"
+      },
+      "correctAnswer": "D",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'நூலகம்' என்பதன் ஆங்கிலக் கலைச்சொல் 'Library'."
+    },
+    {
+      "id": "tnpsc-g4-00087",
+      "order": 87,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Escalator' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "பணத்தாள்",
+        "B": "பாணர்",
+        "C": "மின்படிக்கட்டு",
+        "D": "வரைவோலை"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Escalator' என்பதற்கு இணையான தமிழ்ச்சொல் 'மின்படிக்கட்டு'."
+    },
+    {
+      "id": "tnpsc-g4-00088",
+      "order": 88,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மின்படிக்கட்டு' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Talent",
+        "B": "Bilingual",
+        "C": "Escalator",
+        "D": "Consonant"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மின்படிக்கட்டு' என்பதன் ஆங்கிலக் கலைச்சொல் 'Escalator'."
+    },
+    {
+      "id": "tnpsc-g4-00089",
+      "order": 89,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Lift' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "மின்தூக்கி",
+        "B": "சிறுகதை",
+        "C": "உழவியல்",
+        "D": "கவிஞர்"
+      },
+      "correctAnswer": "A",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Lift' என்பதற்கு இணையான தமிழ்ச்சொல் 'மின்தூக்கி'."
+    },
+    {
+      "id": "tnpsc-g4-00090",
+      "order": 90,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மின்தூக்கி' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Conversation",
+        "B": "Lift",
+        "C": "Cursor",
+        "D": "Hardware"
+      },
+      "correctAnswer": "B",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மின்தூக்கி' என்பதன் ஆங்கிலக் கலைச்சொல் 'Lift'."
+    },
+    {
+      "id": "tnpsc-g4-00091",
+      "order": 91,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'E-Mail' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "புதினம்",
+        "B": "தொடுதிரை",
+        "C": "மின்னஞ்சல்",
+        "D": "இணையம்"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'E-Mail' என்பதற்கு இணையான தமிழ்ச்சொல் 'மின்னஞ்சல்'."
+    },
+    {
+      "id": "tnpsc-g4-00092",
+      "order": 92,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மின்னஞ்சல்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Laptop",
+        "B": "Credit Card",
+        "C": "E-Mail",
+        "D": "Cyberspace"
+      },
+      "correctAnswer": "C",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மின்னஞ்சல்' என்பதன் ஆங்கிலக் கலைச்சொல் 'E-Mail'."
+    },
+    {
+      "id": "tnpsc-g4-00093",
+      "order": 93,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'Compact Disk' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "தட்பவெப்பநிலை",
+        "B": "புகலிடம்",
+        "C": "குறுந்தகடு",
+        "D": "மீத்திறன் கணினி"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'Compact Disk' என்பதற்கு இணையான தமிழ்ச்சொல் 'குறுந்தகடு'."
+    },
+    {
+      "id": "tnpsc-g4-00094",
+      "order": 94,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'குறுந்தகடு' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Compact Disk",
+        "B": "Debit Card",
+        "C": "Bank",
+        "D": "Digital Revolution"
+      },
+      "correctAnswer": "A",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'குறுந்தகடு' என்பதன் ஆங்கிலக் கலைச்சொல் 'Compact Disk'."
+    },
+    {
+      "id": "tnpsc-g4-00095",
+      "order": 95,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'E-Library' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "புவியீர்ப்புப் புலம்",
+        "B": "மின்தூக்கி",
+        "C": "மின்நூலகம்",
+        "D": "மேல்நிலைப்பள்ளி"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'E-Library' என்பதற்கு இணையான தமிழ்ச்சொல் 'மின்நூலகம்'."
+    },
+    {
+      "id": "tnpsc-g4-00096",
+      "order": 96,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மின்நூலகம்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "Fiction",
+        "B": "E-Library",
+        "C": "Agriculture",
+        "D": "Paddy"
+      },
+      "correctAnswer": "B",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மின்நூலகம்' என்பதன் ஆங்கிலக் கலைச்சொல் 'E-Library'."
+    },
+    {
+      "id": "tnpsc-g4-00097",
+      "order": 97,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'E-Book' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "மின்னஞ்சல்",
+        "B": "சில்லுகள்",
+        "C": "மின்நூல்",
+        "D": "மின்னிதழ்"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'E-Book' என்பதற்கு இணையான தமிழ்ச்சொல் 'மின்நூல்'."
+    },
+    {
+      "id": "tnpsc-g4-00098",
+      "order": 98,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மின்நூல்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "E-Book",
+        "B": "Clockwise",
+        "C": "Search Engine",
+        "D": "Non-Fiction"
+      },
+      "correctAnswer": "A",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மின்நூல்' என்பதன் ஆங்கிலக் கலைச்சொல் 'E-Book'."
+    },
+    {
+      "id": "tnpsc-g4-00099",
+      "order": 99,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (English → Tamil)",
+      "question": "'E-Magazine' என்ற ஆங்கிலச் சொல்லுக்கு இணையான சரியான தமிழ்க் கலைச்சொல் எது?",
+      "options": {
+        "A": "பண்டம்",
+        "B": "நுகர்வோர்",
+        "C": "மின்னிதழ்",
+        "D": "ஆயத்த ஆடை"
+      },
+      "correctAnswer": "C",
+      "explanation": "தமிழ்நாடு சமச்சீர் கல்வி பாடநூல் கலைச்சொல் பட்டியலின்படி 'E-Magazine' என்பதற்கு இணையான தமிழ்ச்சொல் 'மின்னிதழ்'."
+    },
+    {
+      "id": "tnpsc-g4-00100",
+      "order": 100,
+      "subject": "General Tamil",
+      "topic": "கலைச்சொற்கள் (Tamil → English)",
+      "question": "'மின்னிதழ்' என்ற தமிழ்க் கலைச்சொல்லுக்கு இணையான ஆங்கிலச் சொல் எது?",
+      "options": {
+        "A": "E-Magazine",
+        "B": "Voice Search",
+        "C": "Satellite",
+        "D": "Weather"
+      },
+      "correctAnswer": "A",
+      "explanation": "சமச்சீர் கல்வி பாடநூலின்படி 'மின்னிதழ்' என்பதன் ஆங்கிலக் கலைச்சொல் 'E-Magazine'."
+    }
+  ]
+}
