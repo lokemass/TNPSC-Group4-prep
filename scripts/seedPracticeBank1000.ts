@@ -1416,11 +1416,14 @@ async function main() {
   console.log(`✅ Wrote ${allQuestions.length} verified unique questions to ${bankPath}`);
   console.log('📊 Breakdown by Subject:', countsBySubject);
 
-  // Attempt MongoDB Atlas bulk upsert
-  const atlasUri =
-    process.env.MONGODB_URI && !process.env.MONGODB_URI.includes('<db_username>')
-      ? process.env.MONGODB_URI
-      : 'mongodb+srv://mynameislokemass_db_user:HtupWKN9NXg9UzxE@cluster0.k63s3i1.mongodb.net/';
+  // Attempt MongoDB Atlas bulk upsert via environment variable only
+  const atlasUri = process.env.MONGODB_URI?.trim();
+  if (!atlasUri || atlasUri.includes('<db_username>') || atlasUri.includes('<username>')) {
+    console.log(
+      'ℹ️ MONGODB_URI not configured in environment. Saved questions to JSON; set MONGODB_URI in .env to sync to MongoDB Atlas.'
+    );
+    return;
+  }
 
   try {
     console.log('⏳ Connecting to MongoDB Atlas (tnpsc_smart_prep.tnpsc_group4_practice_bank)...');

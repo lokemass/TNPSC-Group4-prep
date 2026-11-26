@@ -15,6 +15,8 @@ import type {
   SubjectCode,
 } from '../utils/examEngine';
 import type { MainTab } from './ZeroToProRoadmapView';
+import { TenLineExplanationCard } from './TenLineExplanationCard';
+import type { OptionKey } from '../utils/tenLineExplanation';
 
 export type PracticeSubMode = 'topic' | 'pyq' | 'mistakes';
 
@@ -409,45 +411,61 @@ export const SimplePracticeView: React.FC<SimplePracticeViewProps> = ({
               })}
             </div>
 
-            {/* Instant Bilingual Explanation */}
-            {revealedIds[currentQuestion.id] && (
-              <div className="max-w-3xl rounded-lg bg-slate-50 dark:bg-slate-800/70 p-4 space-y-2 text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-bold ${
-                      responses[currentQuestion.id] === currentQuestion.correctOptionIndex
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-amber-700 dark:text-amber-400'
-                    }`}
-                  >
-                    {responses[currentQuestion.id] === currentQuestion.correctOptionIndex
-                      ? 'Correct Answer'
-                      : 'Incorrect — Saved to My Mistakes for later retry'}
-                  </span>
-                  {currentQuestion.recommendedLessonId && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenLesson(currentQuestion.recommendedLessonId!)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-900 dark:text-blue-400 hover:underline"
-                    >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>Read Related Lesson</span>
-                    </button>
-                  )}
-                </div>
+            {/* Instant 10-Line Bilingual Explanation */}
+            {revealedIds[currentQuestion.id] && (() => {
+              const keys: OptionKey[] = ['A', 'B', 'C', 'D'];
+              const getOpt = (idx: number) =>
+                lang === 'ta'
+                  ? currentQuestion.optionsTa[idx]
+                  : lang === 'en'
+                  ? currentQuestion.optionsEn[idx]
+                  : currentQuestion.optionsTa[idx] === currentQuestion.optionsEn[idx]
+                  ? currentQuestion.optionsTa[idx]
+                  : `${currentQuestion.optionsTa[idx]} / ${currentQuestion.optionsEn[idx]}`;
+              const chosenIdx = responses[currentQuestion.id];
+              const correctKey = keys[currentQuestion.correctOptionIndex] || 'A';
+              const selectedKey =
+                typeof chosenIdx === 'number' && chosenIdx >= 0 && chosenIdx < 4
+                  ? keys[chosenIdx]
+                  : undefined;
 
-                {(lang === 'bilingual' || lang === 'ta') && (
-                  <p className="text-slate-800 dark:text-slate-100 font-tamil leading-relaxed">
-                    {currentQuestion.explanationTa}
-                  </p>
-                )}
-                {(lang === 'bilingual' || lang === 'en') && (
-                  <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {currentQuestion.explanationEn}
-                  </p>
-                )}
-              </div>
-            )}
+              return (
+                <TenLineExplanationCard
+                  subject={currentQuestion.subject}
+                  topic={currentQuestion.topic}
+                  question={
+                    lang === 'ta' ? currentQuestion.questionTa : currentQuestion.questionEn
+                  }
+                  options={{
+                    A: getOpt(0),
+                    B: getOpt(1),
+                    C: getOpt(2),
+                    D: getOpt(3),
+                  }}
+                  correctAnswer={correctKey}
+                  selectedAnswer={selectedKey}
+                  explanation={currentQuestion.explanationEn}
+                  explanationTa={
+                    lang === 'bilingual' || lang === 'ta'
+                      ? currentQuestion.explanationTa
+                      : undefined
+                  }
+                  isSelectedCorrect={chosenIdx === currentQuestion.correctOptionIndex}
+                  rightAction={
+                    currentQuestion.recommendedLessonId ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenLesson(currentQuestion.recommendedLessonId!)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-900 dark:text-blue-400 hover:underline"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Read Related Lesson</span>
+                      </button>
+                    ) : undefined
+                  }
+                />
+              );
+            })()}
 
             {/* Navigation Footer */}
             <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">

@@ -13,8 +13,9 @@ import { addExtraSyllabusCoverage } from './bank10k/extraSyllabusCoverage';
 dotenv.config();
 
 function hashPassword(password: string): string {
-  const salt = 'tnpsc_salt_v1';
-  return crypto.scryptSync(password, salt, 64).toString('hex');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
 }
 
 async function main() {
@@ -93,11 +94,14 @@ async function main() {
   fs.writeFileSync(starterPath, JSON.stringify(lightweightFallback, null, 2), 'utf8');
   console.log(`✅ Updated lightweight 100-MCQ frontend fallback in ${starterPath}`);
 
-  // 3. Bulk-upsert all 10,000+ questions & Sample Login Account into MongoDB Atlas
-  const atlasUri =
-    process.env.MONGODB_URI && !process.env.MONGODB_URI.includes('<db_username>')
-      ? process.env.MONGODB_URI
-      : 'mongodb+srv://mynameislokemass_db_user:HtupWKN9NXg9UzxE@cluster0.k63s3i1.mongodb.net/';
+  // 3. Bulk-upsert all 10,000+ questions into MongoDB Atlas via process.env.MONGODB_URI
+  const atlasUri = process.env.MONGODB_URI?.trim();
+  if (!atlasUri || atlasUri.includes('<db_username>') || atlasUri.includes('<username>')) {
+    console.log(
+      'ℹ️ MONGODB_URI is not set in environment. Local JSON banks were updated; set MONGODB_URI in .env or Secrets to sync to MongoDB Atlas.'
+    );
+    return;
+  }
 
   console.log('⏳ Connecting to MongoDB Atlas (tnpsc_smart_prep)...');
   await mongoose.connect(atlasUri, {
@@ -105,37 +109,31 @@ async function main() {
     serverSelectionTimeoutMS: 12000,
   });
 
-  // Upsert sample login user account
-  const sampleAccount = {
-    id: 'sample-user-tnpsc',
-    username: 'tnpsc_demo',
-    name: 'TNPSC Aspirant (Sample Account)',
-    email: 'demo@tnpscprep.in',
-    passwordHash: hashPassword('Tnpsc@2026'),
-    role: 'student',
-    languagePreference: 'bilingual',
-    dailyTargetHours: 2,
-    targetExamDate: '2027-02-14',
-    planDurationDays: 60,
-    streakDays: 1,
-    totalStudyMinutes: 0,
-  };
+  // Optionally upsert sample login user account only when SAMPLE_USER_PASSWORD is set via env
+  const samplePassword = process.env.SAMPLE_USER_PASSWORD?.trim();
+  if (samplePassword) {
+    const sampleAccount = {
+      id: 'sample-user-tnpsc',
+      username: 'tnpsc_demo',
+      name: 'TNPSC Aspirant (Sample Account)',
+      email: 'demo@tnpscprep.in',
+      passwordHash: hashPassword(samplePassword),
+      role: 'student',
+      languagePreference: 'bilingual',
+      dailyTargetHours: 2,
+      targetExamDate: '2027-02-14',
+      planDurationDays: 60,
+      streakDays: 1,
+      totalStudyMinutes: 0,
+    };
 
-  await Models.User.updateOne(
-    { email: sampleAccount.email },
-    { $set: sampleAccount },
-    { upsert: true }
-  );
-  // Also ensure existing demo student & admin have usernames
-  await Models.User.updateOne(
-    { email: 'student@tnpscprep.in' },
-    { $set: { username: 'student' } }
-  );
-  await Models.User.updateOne(
-    { email: 'admin@tnpscprep.in' },
-    { $set: { username: 'admin' } }
-  );
-  console.log('✅ Sample account synced in MongoDB Atlas (username: tnpsc_demo / email: demo@tnpscprep.in)');
+    await Models.User.updateOne(
+      { email: sampleAccount.email },
+      { $set: sampleAccount },
+      { upsert: true }
+    );
+    console.log('✅ Sample account synced in MongoDB Atlas from environment config.');
+  }
 
   // Remove stale IDs from previous 1,129 format if any, or replace cleanly so exact count matches
   const newIds = new Set(allQuestions.map((q) => q.id));

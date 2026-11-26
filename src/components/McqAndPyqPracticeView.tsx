@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import type { LanguageMode, QuestionItem, SubjectCode } from '../utils/examEngine';
 import type { AppSection } from './StudentDashboardView';
+import { TenLineExplanationCard } from './TenLineExplanationCard';
+import type { OptionKey } from '../utils/tenLineExplanation';
 
 interface McqAndPyqPracticeViewProps {
   mode: 'practice' | 'pyq';
@@ -358,27 +360,53 @@ export const McqAndPyqPracticeView: React.FC<McqAndPyqPracticeViewProps> = ({
                 })}
               </div>
 
-              {showReveal && (
-                <div className="rounded-lg bg-slate-50 dark:bg-slate-800/70 p-4 text-xs space-y-1.5 border border-slate-200/70 dark:border-slate-800">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-emerald-800 dark:text-emerald-400">
-                      Correct Answer: Option ({String.fromCharCode(65 + q.correctOptionIndex)})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('lesson', q.recommendedLessonId)}
-                      className="inline-flex items-center gap-1 font-semibold text-blue-900 dark:text-blue-400 hover:underline"
-                    >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>Review Recommended Lesson</span>
-                    </button>
-                  </div>
-                  <p className="text-slate-800 dark:text-slate-200 font-tamil">
-                    {q.explanationTa}
-                  </p>
-                  <p className="text-slate-600 dark:text-slate-400">{q.explanationEn}</p>
-                </div>
-              )}
+              {showReveal && (() => {
+                const keys: OptionKey[] = ['A', 'B', 'C', 'D'];
+                const getOpt = (idx: number) =>
+                  lang === 'ta'
+                    ? q.optionsTa[idx]
+                    : lang === 'en'
+                    ? q.optionsEn[idx]
+                    : q.optionsTa[idx] === q.optionsEn[idx]
+                    ? q.optionsTa[idx]
+                    : `${q.optionsTa[idx]} / ${q.optionsEn[idx]}`;
+                const correctKey = keys[q.correctOptionIndex] || 'A';
+                const selectedKey =
+                  typeof selected === 'number' && selected >= 0 && selected < 4
+                    ? keys[selected]
+                    : undefined;
+
+                return (
+                  <TenLineExplanationCard
+                    subject={q.subject}
+                    topic={q.topic}
+                    question={lang === 'ta' ? q.questionTa : q.questionEn}
+                    options={{
+                      A: getOpt(0),
+                      B: getOpt(1),
+                      C: getOpt(2),
+                      D: getOpt(3),
+                    }}
+                    correctAnswer={correctKey}
+                    selectedAnswer={selectedKey}
+                    explanation={q.explanationEn}
+                    explanationTa={
+                      lang === 'bilingual' || lang === 'ta' ? q.explanationTa : undefined
+                    }
+                    isSelectedCorrect={selected === q.correctOptionIndex}
+                    rightAction={
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('lesson', q.recommendedLessonId)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-900 dark:text-blue-400 hover:underline"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Review Recommended Lesson</span>
+                      </button>
+                    }
+                  />
+                );
+              })()}
             </article>
           );
         })}

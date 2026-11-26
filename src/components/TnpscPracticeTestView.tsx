@@ -6,7 +6,6 @@ import {
   XCircle,
   RotateCcw,
   Upload,
-  BookOpen,
   Play,
   X,
 } from 'lucide-react';
@@ -16,6 +15,7 @@ import {
   type PracticeTestQuestion,
   type OptionKey,
 } from '../data/practiceTestBank';
+import { TenLineExplanationCard } from './TenLineExplanationCard';
 
 interface TnpscPracticeTestViewProps {
   userId: string;
@@ -887,34 +887,18 @@ export const TnpscPracticeTestView: React.FC<TnpscPracticeTestViewProps> = ({
             })}
           </div>
 
-          {/* Instant Explanation Card (Appears immediately upon selecting an option) */}
+          {/* Instant 10-Line Explanation Card (Appears immediately upon selecting an option) */}
           {isLocked && (
-            <div
-              role="region"
-              aria-label="Answer Explanation"
-              className="max-w-3xl rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-5 space-y-2"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-blue-900 dark:text-blue-400" />
-                  <span>Explanation</span>
-                </h3>
-                <span
-                  className={`text-xs font-semibold ${
-                    isSelectedCorrect
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-red-600 dark:text-red-400'
-                  }`}
-                >
-                  {isSelectedCorrect
-                    ? 'Great job — your answer is correct.'
-                    : `Correct Option: ${currentQuestion.correctAnswer}`}
-                </span>
-              </div>
-              <p className="text-sm text-slate-700 dark:text-slate-200 font-tamil leading-relaxed">
-                {currentQuestion.explanation}
-              </p>
-            </div>
+            <TenLineExplanationCard
+              subject={currentQuestion.subject}
+              topic={currentQuestion.topic}
+              question={currentQuestion.question}
+              options={currentQuestion.options}
+              correctAnswer={currentQuestion.correctAnswer}
+              selectedAnswer={selectedOption}
+              explanation={currentQuestion.explanation}
+              isSelectedCorrect={Boolean(isSelectedCorrect)}
+            />
           )}
 
           {/* Navigation Footer */}

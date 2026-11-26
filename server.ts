@@ -115,9 +115,7 @@ function getPracticeBankCache(): PracticeBankCache {
   return rebuildPracticeBankCache([]);
 }
 
-// Default MongoDB Atlas URI provided by user
-const DEFAULT_ATLAS_URI_TEMPLATE =
-  'mongodb+srv://mynameislokemass_db_user:HtupWKN9NXg9UzxE@cluster0.k63s3i1.mongodb.net/';
+// MongoDB Atlas URI is read strictly from server-side process.env.MONGODB_URI (never hardcoded in source)
 
 export interface UserAccount {
   id: string;
@@ -189,10 +187,6 @@ interface PersistentDatabaseState {
   lessons: LessonRecord[];
   questions: QuestionItem[];
   currentAffairs: CurrentAffairsItem[];
-  mongoConfig?: {
-    dbUsername?: string;
-    customUri?: string;
-  };
   userProgress: Record<
     string,
     {
@@ -212,73 +206,54 @@ interface PersistentDatabaseState {
 }
 
 function hashPassword(password: string): string {
-  const salt = 'tnpsc_salt_v1';
-  return crypto.scryptSync(password, salt, 64).toString('hex');
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${derived}`;
 }
 
-function getDefaultSampleAccounts(): UserAccount[] {
-  return [
-    {
-      id: 'demo-student-1',
-      username: 'student',
-      name: 'கார்த்திக் சுப்பிரமணியன் (Karthik S)',
-      email: 'student@tnpscprep.in',
-      passwordHash: hashPassword('student123'),
-      role: 'student',
-      languagePreference: 'bilingual',
-      dailyTargetHours: 2,
-      targetExamDate: '2027-02-14',
-      planDurationDays: 60,
-      streakDays: 12,
-      totalStudyMinutes: 1480,
-      isDemoAccount: true,
-    },
-    {
-      id: 'sample-user-tnpsc',
-      username: 'tnpsc_demo',
-      name: 'TNPSC Aspirant (Sample Account)',
-      email: 'demo@tnpscprep.in',
-      passwordHash: hashPassword('Tnpsc@2026'),
-      role: 'student',
-      languagePreference: 'bilingual',
-      dailyTargetHours: 2,
-      targetExamDate: '2027-02-14',
-      planDurationDays: 60,
-      streakDays: 1,
-      totalStudyMinutes: 0,
-      isDemoAccount: true,
-    },
-    {
-      id: 'admin-1',
-      username: 'admin',
-      name: 'பேராசிரியர் மீனாட்சி சுந்தரம் (Chief Academic Admin)',
-      email: 'admin@tnpscprep.in',
-      passwordHash: hashPassword('admin123'),
-      role: 'admin',
-      languagePreference: 'bilingual',
-      dailyTargetHours: 2,
-      targetExamDate: '2027-02-14',
-      planDurationDays: 60,
-      streakDays: 30,
-      totalStudyMinutes: 3200,
-      isDemoAccount: false,
-    },
-  ];
+function verifyPassword(password: string, storedHash: string): boolean {
+  if (!storedHash || !password) return false;
+  if (storedHash.includes(':')) {
+    const [salt, keyHex] = storedHash.split(':');
+    if (!salt || !keyHex) return false;
+    const derived = crypto.scryptSync(password, salt, 64);
+    const keyBuf = Buffer.from(keyHex, 'hex');
+    if (derived.length !== keyBuf.length) return false;
+    return crypto.timingSafeEqual(derived, keyBuf);
+  }
+  // Backward-compatible verification for previously seeded Atlas accounts
+  const legacyDerived = crypto.scryptSync(password, 'tnpsc_salt_v1', 64);
+  const storedBuf = Buffer.from(storedHash, 'hex');
+  if (legacyDerived.length !== storedBuf.length) return false;
+  return crypto.timingSafeEqual(legacyDerived, storedBuf);
+}
+
+function getDefaultGuestAccount(): UserAccount {
+  return {
+    id: 'demo-student-1',
+    username: 'student',
+    name: 'கார்த்திக் சுப்பிரமணியன் (Karthik S)',
+    email: 'student@tnpscprep.in',
+    passwordHash: '',
+    role: 'student',
+    languagePreference: 'bilingual',
+    dailyTargetHours: 2,
+    targetExamDate: '2027-02-14',
+    planDurationDays: 60,
+    streakDays: 12,
+    totalStudyMinutes: 1480,
+    isDemoAccount: true,
+  };
 }
 
 function createInitialState(): PersistentDatabaseState {
   const demoStudentId = 'demo-student-1';
-  const adminId = 'admin-1';
 
   return {
-    users: getDefaultSampleAccounts(),
+    users: [getDefaultGuestAccount()],
     lessons: [...SEED_LESSONS],
     questions: [...SEED_QUESTIONS],
     currentAffairs: [...SEED_CURRENT_AFFAIRS],
-    mongoConfig: {
-      dbUsername: process.env.MONGO_DB_USERNAME || 'mynameislokemass_db_user',
-      customUri: DEFAULT_ATLAS_URI_TEMPLATE,
-    },
     userProgress: {
       [demoStudentId]: {
         completedLessonIds: ['lesson-ta-1', 'lesson-gs-1'],
@@ -286,24 +261,15 @@ function createInitialState(): PersistentDatabaseState {
         bookmarkedQuestionIds: ['q-ta-3', 'q-gs-1', 'q-apt-2'],
         lastVisitedLessonId: 'lesson-ta-1',
       },
-      [adminId]: {
-        completedLessonIds: ['lesson-ta-1', 'lesson-ta-2', 'lesson-gs-1'],
-        bookmarkedLessonIds: ['lesson-gs-2'],
-        bookmarkedQuestionIds: ['q-ta-1'],
-        lastVisitedLessonId: 'lesson-ta-1',
-      },
     },
     mistakesByUser: {
       [demoStudentId]: [...INITIAL_DEMO_MISTAKES],
-      [adminId]: [],
     },
     revisionsByUser: {
       [demoStudentId]: [...INITIAL_DEMO_REVISIONS],
-      [adminId]: [],
     },
     studyTasksByUser: {
       [demoStudentId]: [...INITIAL_DEMO_STUDY_TASKS],
-      [adminId]: [...INITIAL_DEMO_STUDY_TASKS],
     },
     quizAttemptsByUser: {
       [demoStudentId]: [
@@ -344,7 +310,6 @@ function createInitialState(): PersistentDatabaseState {
           completedAt: '2026-10-31T17:15:00.000Z',
         },
       ],
-      [adminId]: [],
     },
     mockAttemptsByUser: {
       [demoStudentId]: [
@@ -364,7 +329,6 @@ function createInitialState(): PersistentDatabaseState {
           completedAt: '2026-10-28T11:00:00.000Z',
         },
       ],
-      [adminId]: [],
     },
     chatHistoryByUser: {
       [demoStudentId]: [
@@ -379,15 +343,13 @@ function createInitialState(): PersistentDatabaseState {
           createdAt: '2026-11-01T08:00:00.000Z',
         },
       ],
-      [adminId]: [],
     },
   };
 }
 
 let dbState: PersistentDatabaseState = createInitialState();
 let mongoConnected = false;
-let mongoActiveCluster = 'cluster0.k63s3i1.mongodb.net';
-let mongoLastStatusMessage = 'Initializing MongoDB Atlas connection...';
+let mongoLastStatusMessage = 'Initializing database connection...';
 
 function loadOrInitLocalStore() {
   try {
@@ -396,30 +358,17 @@ function loadOrInitLocalStore() {
     }
     if (fs.existsSync(STORE_FILE)) {
       const raw = fs.readFileSync(STORE_FILE, 'utf8');
-      const parsed = JSON.parse(raw) as PersistentDatabaseState;
+      const parsed = JSON.parse(raw) as PersistentDatabaseState & { mongoConfig?: unknown };
       if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.lessons)) {
+        const { mongoConfig: _removedConfig, ...cleanParsed } = parsed;
         dbState = {
           ...createInitialState(),
-          ...parsed,
-          practiceProgressByUser: parsed.practiceProgressByUser || {},
-          mongoConfig: {
-            dbUsername:
-              parsed.mongoConfig?.dbUsername ||
-              process.env.MONGO_DB_USERNAME ||
-              'mynameislokemass_db_user',
-            customUri: DEFAULT_ATLAS_URI_TEMPLATE,
-          },
+          ...cleanParsed,
+          practiceProgressByUser: cleanParsed.practiceProgressByUser || {},
         };
-        // Ensure all default & sample login accounts (including tnpsc_demo) always exist with usernames
-        for (const defAcc of getDefaultSampleAccounts()) {
-          const existing = dbState.users.find(
-            (u) => u.email.toLowerCase() === defAcc.email.toLowerCase()
-          );
-          if (!existing) {
-            dbState.users.push(defAcc);
-          } else if (!existing.username && defAcc.username) {
-            existing.username = defAcc.username;
-          }
+        const guestAccount = getDefaultGuestAccount();
+        if (!dbState.users.some((u) => u.id === guestAccount.id)) {
+          dbState.users.unshift(guestAccount);
         }
         return;
       }
@@ -474,19 +423,7 @@ async function seedAndSyncMongoCollections() {
       }
     }
 
-    for (const defAcc of getDefaultSampleAccounts()) {
-      await Models.User.updateOne(
-        { email: defAcc.email },
-        { $setOnInsert: defAcc },
-        { upsert: true }
-      ).catch(() => {});
-      if (defAcc.username) {
-        await Models.User.updateOne(
-          { email: defAcc.email },
-          { $set: { username: defAcc.username } }
-        ).catch(() => {});
-      }
-    }
+    // Practice bank sync (no hardcoded user passwords seeded from source)
 
     // Automatically sync 10,000+ TNPSC Group 4 Practice Test Bank MCQs with MongoDB Atlas
     const practiceBank = getPracticeBankCache();
@@ -514,72 +451,51 @@ async function seedAndSyncMongoCollections() {
   }
 }
 
-async function connectToMongoAtlas(customUsername?: string, customFullUri?: string): Promise<{
+async function connectToMongoAtlas(): Promise<{
   connected: boolean;
   message: string;
 }> {
-  const envUri =
-    process.env.MONGODB_URI &&
-    !process.env.MONGODB_URI.includes('<db_username>') &&
-    !process.env.MONGODB_URI.includes('<username>') &&
-    process.env.MONGODB_URI !== 'MY_MONGODB_URI'
-      ? process.env.MONGODB_URI
-      : '';
-
-  const baseTemplate =
-    customFullUri?.trim() ||
-    envUri ||
-    DEFAULT_ATLAS_URI_TEMPLATE;
-
-  const candidateUris: string[] = [];
-  if (baseTemplate.includes('<db_username>') || baseTemplate.includes('<username>')) {
-    const candidateUsernames = Array.from(
-      new Set(
-        [
-          customUsername?.trim(),
-          'mynameislokemass_db_user',
-          dbState.mongoConfig?.dbUsername?.trim(),
-          process.env.MONGO_DB_USERNAME?.trim(),
-        ].filter((u): u is string => Boolean(u && u.length > 0))
-      )
-    );
-
-    for (const uname of candidateUsernames) {
-      const resolved = baseTemplate
-        .replace('<db_username>', encodeURIComponent(uname))
-        .replace('<username>', encodeURIComponent(uname));
-      candidateUris.push(resolved);
-    }
-  } else {
-    candidateUris.push(baseTemplate);
+  let envUri = process.env.MONGODB_URI?.trim() || '';
+  if (!envUri || envUri === 'MY_MONGODB_URI') {
+    mongoConnected = false;
+    mongoLastStatusMessage =
+      'MongoDB URI not configured in environment (set MONGODB_URI in .env or Secrets) — using local store';
+    return { connected: false, message: mongoLastStatusMessage };
   }
 
-  for (const uri of candidateUris) {
-    try {
-      if (mongoose.connection.readyState === 1) {
-        await mongoose.disconnect();
-      }
-
-      await mongoose.connect(uri, {
-        dbName: 'tnpsc_smart_prep',
-        serverSelectionTimeoutMS: 8000,
-      });
-      mongoConnected = true;
-      mongoLastStatusMessage = 'Connected to MongoDB Atlas (cluster0.k63s3i1.mongodb.net / tnpsc_smart_prep)';
-      console.log(mongoLastStatusMessage);
-      await seedAndSyncMongoCollections();
-      return { connected: true, message: mongoLastStatusMessage };
-    } catch (err: any) {
-      const reason = err?.message || 'Authentication or network check failed';
-      mongoLastStatusMessage = `MongoDB Atlas standby (${reason}) — using synced local store`;
+  if (envUri.includes('<db_username>') || envUri.includes('<username>')) {
+    const envUser = process.env.MONGO_DB_USERNAME?.trim();
+    if (!envUser) {
+      mongoConnected = false;
+      mongoLastStatusMessage =
+        'MONGO_DB_USERNAME is missing for template MONGODB_URI — using local store';
+      return { connected: false, message: mongoLastStatusMessage };
     }
+    envUri = envUri
+      .replace('<db_username>', encodeURIComponent(envUser))
+      .replace('<username>', encodeURIComponent(envUser));
   }
 
-  mongoConnected = false;
-  return {
-    connected: false,
-    message: mongoLastStatusMessage,
-  };
+  try {
+    if (mongoose.connection.readyState === 1) {
+      await mongoose.disconnect();
+    }
+
+    await mongoose.connect(envUri, {
+      dbName: 'tnpsc_smart_prep',
+      serverSelectionTimeoutMS: 8000,
+    });
+    mongoConnected = true;
+    mongoLastStatusMessage = 'Connected to MongoDB Atlas (tnpsc_smart_prep)';
+    console.log(mongoLastStatusMessage);
+    await seedAndSyncMongoCollections();
+    return { connected: true, message: mongoLastStatusMessage };
+  } catch (err: any) {
+    const reason = err?.message || 'Connection check failed';
+    mongoConnected = false;
+    mongoLastStatusMessage = `MongoDB Atlas standby (${reason}) — using local store`;
+    return { connected: false, message: mongoLastStatusMessage };
+  }
 }
 
 // Simple rate limiter per IP
@@ -809,44 +725,20 @@ async function startServer() {
     }
   };
 
-  // ==================== 0. MONGODB ATLAS CONNECTION MANAGEMENT ====================
+  // ==================== 0. MONGODB ATLAS CONNECTION STATUS ====================
   app.get('/api/mongo/status', (_req: Request, res: Response) => {
     triggerBackgroundReconnectIfNeeded();
     return res.json({
       mongoConnected,
-      cluster: mongoActiveCluster,
       statusMessage: mongoLastStatusMessage,
-      dbUsername: dbState.mongoConfig?.dbUsername || 'mynameislokemass_db_user',
-      uriTemplate: DEFAULT_ATLAS_URI_TEMPLATE,
     });
   });
 
-  app.post('/api/mongo/connect', async (req: Request, res: Response) => {
-    const { dbUsername, customUri } = req.body as {
-      dbUsername?: string;
-      customUri?: string;
-    };
-
-    dbState.mongoConfig = {
-      dbUsername: dbUsername?.trim() || dbState.mongoConfig?.dbUsername || '',
-      customUri: customUri?.trim() || DEFAULT_ATLAS_URI_TEMPLATE,
-    };
-    saveStore();
-
-    const result = await connectToMongoAtlas(dbUsername, customUri);
-    return res.json({
-      mongoConnected: result.connected,
-      statusMessage: result.message,
-      dbUsername: dbState.mongoConfig.dbUsername,
-    });
-  });
-
-  // ==================== 1. AUTHENTICATION & RBAC (NO JWT REQUIRED) ====================
+  // ==================== 1. AUTHENTICATION ====================
   const registerSchema = z.object({
     name: z.string().min(2, 'Name must be at least 2 characters'),
     email: z.string().email('Valid email address required'),
     password: z.string().min(6, 'Password must be at least 6 characters'),
-    role: z.enum(['student', 'admin']).optional().default('student'),
     languagePreference: z.enum(['bilingual', 'ta', 'en']).optional().default('bilingual'),
   });
 
@@ -855,7 +747,7 @@ async function startServer() {
     if (!parsed.success) {
       return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid input' });
     }
-    const { name, email, password, role, languagePreference } = parsed.data;
+    const { name, email, password, languagePreference } = parsed.data;
     const normalizedEmail = email.toLowerCase().trim();
     if (dbState.users.some((u) => u.email === normalizedEmail)) {
       return res.status(409).json({ error: 'An account with this email already exists.' });
@@ -866,7 +758,7 @@ async function startServer() {
       name: name.trim(),
       email: normalizedEmail,
       passwordHash: hashPassword(password),
-      role,
+      role: 'student',
       languagePreference,
       dailyTargetHours: 2,
       targetExamDate: '2027-02-14',
@@ -934,7 +826,7 @@ async function startServer() {
       }
     }
 
-    if (!user || user.passwordHash !== hashPassword(password)) {
+    if (!user || !verifyPassword(password, user.passwordHash)) {
       return res.status(401).json({ error: 'Invalid username/email or password.' });
     }
     ensureUserBuckets(user.id);
@@ -942,10 +834,11 @@ async function startServer() {
     return res.json({ sessionId: user.id, user: safeUser });
   });
 
-  app.post('/api/auth/quick-switch', (req: Request, res: Response) => {
-    const targetRole = req.body?.role === 'admin' ? 'admin' : 'student';
+  app.post('/api/auth/quick-switch', (_req: Request, res: Response) => {
     const user =
-      dbState.users.find((u) => u.role === targetRole) || dbState.users[0];
+      dbState.users.find((u) => u.id === 'demo-student-1') ||
+      dbState.users.find((u) => u.role === 'student') ||
+      getDefaultGuestAccount();
     ensureUserBuckets(user.id);
     const { passwordHash: _ph, ...safeUser } = user;
     return res.json({ sessionId: user.id, user: safeUser });
@@ -962,7 +855,6 @@ async function startServer() {
       user: safeUser,
       mongoConnected,
       mongoStatusMessage: mongoLastStatusMessage,
-      mongoDbUsername: dbState.mongoConfig?.dbUsername || '',
       syllabusUnits: OFFICIAL_SYLLABUS_UNITS,
       lessons: dbState.lessons,
       questions: dbState.questions,
