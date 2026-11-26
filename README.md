@@ -55,3 +55,9 @@ npm run dev
 npm run build
 npm start
 ```
+
+---
+
+## 4. License
+
+This project was created using **Google AI Studio** and is licensed under the **Apache License 2.0** — see the [LICENSE](./LICENSE) file for details. Usage of the Gemini API (`@google/genai`) is subject to Google's [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms).
